@@ -23,6 +23,7 @@ const VIEWS_BY_ROLE = {
   tecnico: [
     { section: 'Plataforma', items: [
       { id: 'my-assigned', label: 'Mis Tickets Asignados', Icon: Inbox },
+      { id: 'my-tickets',  label: 'Mis Tickets',           Icon: ClipboardList },
       { id: 'new-ticket',  label: 'Nueva Solicitud',       Icon: FilePlus },
       { id: 'chats',       label: 'Chats',                 Icon: MessageSquare },
     ]},
@@ -30,6 +31,7 @@ const VIEWS_BY_ROLE = {
   senior: [
     { section: 'Plataforma', items: [
       { id: 'my-assigned', label: 'Mis Tickets Asignados', Icon: Inbox },
+      { id: 'my-tickets',  label: 'Mis Tickets',           Icon: ClipboardList },
       { id: 'new-ticket',  label: 'Nueva Solicitud',       Icon: FilePlus },
       { id: 'chats',       label: 'Chats',                 Icon: MessageSquare },
     ]},

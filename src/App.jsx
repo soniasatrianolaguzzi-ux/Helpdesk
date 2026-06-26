@@ -29,8 +29,8 @@ const PRIORITY_LABELS = {
 
 const ALLOWED = {
   admin:   ['dashboard', 'new-ticket', 'tickets', 'users', 'assignments', 'sla-policies', 'chats'],
-  tecnico: ['my-assigned', 'new-ticket', 'chats'],   // 🆕 ahora pueden crear tickets
-  senior:  ['my-assigned', 'new-ticket', 'chats'],   // 🆕 ahora pueden crear tickets
+  tecnico: ['my-assigned', 'my-tickets', 'new-ticket', 'chats'],   // 🆕 ahora pueden crear tickets
+  senior:  ['my-assigned', 'my-tickets', 'new-ticket', 'chats'],   // 🆕 ahora pueden crear tickets
   user:    ['my-tickets', 'new-ticket', 'chats'],
 };
 
@@ -182,23 +182,26 @@ export default function App() {
           <MyTickets tickets={tickets} user={user} onTicketClick={setActiveTicketId} onNavigate={navigate} />
         )}
 
-        {view === 'my-assigned' && canAccess(user.role, 'my-assigned') && (
-          <div>
-            <h1 className="text-2xl font-bold mb-6 tracking-tight">
-              Mis Tickets Asignados
-            </h1>
-            {tickets.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-slate-200">
-                <p className="text-slate-500">No tienes tickets asignados por ahora.</p>
-                <p className="text-xs text-slate-400 mt-2">
-                  Cuando el admin te asigne un ticket, aparecerá aquí.
-                </p>
-              </div>
-            ) : (
-              <TicketList tickets={tickets} onTicketClick={setActiveTicketId} onNavigate={navigate} />
-            )}
-          </div>
-        )}
+        {view === 'my-assigned' && canAccess(user.role, 'my-assigned') && (() => {
+          const misAsignados = tickets.filter(t => t.assigned_to === user.id);
+          return (
+            <div>
+              <h1 className="text-2xl font-bold mb-6 tracking-tight">
+                Mis Tickets Asignados
+              </h1>
+              {misAsignados.length === 0 ? (
+                <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-slate-200">
+                  <p className="text-slate-500">No tienes tickets asignados por ahora.</p>
+                  <p className="text-xs text-slate-400 mt-2">
+                    Cuando el admin te asigne un ticket, aparecerá aquí.
+                  </p>
+                </div>
+              ) : (
+                <TicketList tickets={misAsignados} onTicketClick={setActiveTicketId} onNavigate={navigate} />
+              )}
+            </div>
+          );
+        })()}
 
         {view === 'new-ticket' && canAccess(user.role, 'new-ticket') && (
           <NewTicket
