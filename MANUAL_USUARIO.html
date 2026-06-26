@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Manual de Usuario - Help Desk</title>
+<style>
+  :root {
+    --rojo: #fb2c36;
+    --rojo-oscuro: #c0252d;
+    --gris-900: #0f172a;
+    --gris-700: #334155;
+    --gris-500: #64748b;
+    --gris-300: #cbd5e1;
+    --gris-100: #f1f5f9;
+    --gris-50:  #f8fafc;
+    --azul: #2563eb;
+    --azul-claro: #dbeafe;
+    --verde: #059669;
+    --verde-claro: #d1fae5;
+    --naranja: #d97706;
+    --naranja-claro: #fed7aa;
+    --morado: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--gris-900);
+    background: #fff;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .pagina {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 50px;
+  }
+  /* ---------- Portada ---------- */
+  .portada {
+    page-break-after: always;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+    color: #fff;
+    padding: 80px 60px;
+    border-radius: 0;
+  }
+  .portada .logo-cuadro {
+    width: 90px;
+    height: 90px;
+    background: #fff;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--rojo);
+  }
+  .portada h1 {
+    font-size: 42pt;
+    margin: 0 0 14px;
+    letter-spacing: -1px;
+    font-weight: 800;
+  }
+  .portada .subtitulo {
+    font-size: 16pt;
+    opacity: 0.95;
+    margin-bottom: 50px;
+    font-weight: 300;
+  }
+  .portada .meta {
+    font-size: 10pt;
+    opacity: 0.85;
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding-top: 18px;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .portada .meta div { margin: 4px 0; }
+
+  /* ---------- Tipografía ---------- */
+  h1.titulo-seccion {
+    font-size: 24pt;
+    color: var(--rojo);
+    border-bottom: 3px solid var(--rojo);
+    padding-bottom: 8px;
+    margin-top: 36px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 16pt;
+    color: var(--gris-900);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    padding-left: 14px;
+    border-left: 4px solid var(--rojo);
+  }
+  h3 {
+    font-size: 12.5pt;
+    color: var(--gris-700);
+    margin-top: 18px;
+    margin-bottom: 6px;
+  }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 12px 24px; padding: 0; }
+  li { margin: 4px 0; }
+  strong { color: var(--gris-900); }
+
+  /* ---------- Tabla de contenido ---------- */
+  .toc {
+    background: var(--gris-50);
+    border: 1px solid var(--gris-300);
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin: 24px 0;
+  }
+  .toc h2 {
+    margin: 0 0 12px;
+    border: none;
+    padding: 0;
+    color: var(--rojo);
+    font-size: 14pt;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 1;
+  }
+  .toc li { padding: 3px 0; }
+
+  /* ---------- Cajas / Tarjetas ---------- */
+  .nota {
+    background: var(--azul-claro);
+    border-left: 4px solid var(--azul);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 10.5pt;
+  }
+  .nota strong { color: var(--azul); }
+  .aviso {
+    background: #fef3c7;
+    border-left: 4px solid var(--naranja);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 10.5pt;
+  }
+  .aviso strong { color: var(--naranja); }
+  .ok {
+    background: var(--verde-claro);
+    border-left: 4px solid var(--verde);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 10.5pt;
+  }
+  .ok strong { color: var(--verde); }
+
+  /* ---------- Pasos numerados ---------- */
+  .pasos {
+    counter-reset: paso;
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+  }
+  .pasos li {
+    counter-increment: paso;
+    position: relative;
+    padding: 12px 16px 12px 56px;
+    background: var(--gris-50);
+    border-left: 3px solid var(--rojo);
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: var(--rojo);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11pt;
+  }
+
+  /* ---------- Tabla ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10pt;
+    border: 1px solid var(--gris-300);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th {
+    background: var(--rojo);
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--gris-300);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--gris-50); }
+
+  /* ---------- Badges / etiquetas ---------- */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 9pt;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .b-abierto    { background: var(--verde-claro); color: var(--verde); }
+  .b-progreso   { background: var(--azul-claro); color: var(--azul); }
+  .b-resuelto   { background: #e9d5ff; color: var(--morado); }
+  .b-cerrado    { background: var(--gris-100); color: var(--gris-700); }
+  .b-reabierto  { background: var(--naranja-claro); color: var(--naranja); }
+  .b-baja       { background: var(--gris-100); color: var(--gris-700); }
+  .b-media      { background: var(--azul-claro); color: var(--azul); }
+  .b-alta       { background: var(--naranja-claro); color: var(--naranja); }
+  .b-critica    { background: #fecaca; color: var(--rojo); }
+
+  /* ---------- Bloques visuales (mock UI) ---------- */
+  .mock {
+    background: var(--gris-50);
+    border: 1px solid var(--gris-300);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 9.5pt;
+    color: var(--gris-700);
+    white-space: pre-wrap;
+  }
+
+  .salto { page-break-before: always; }
+
+  /* ---------- Pie de página ---------- */
+  .footer {
+    text-align: center;
+    color: var(--gris-500);
+    font-size: 9pt;
+    margin-top: 50px;
+    padding-top: 18px;
+    border-top: 1px solid var(--gris-300);
+  }
+
+  /* ---------- Estilos para impresión a PDF ---------- */
+  @media print {
+    @page { size: A4; margin: 18mm 15mm; }
+    body { font-size: 10.5pt; }
+    .pagina { max-width: 100%; padding: 0; }
+    h1.titulo-seccion, h2 { page-break-after: avoid; }
+    .pasos li, table, .nota, .aviso, .ok { page-break-inside: avoid; }
+    .no-print { display: none !important; }
+  }
+
+  /* Botón flotante (solo en pantalla) */
+  .btn-imprimir {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(251,44,54,0.4);
+  }
+  .btn-imprimir:hover { background: var(--rojo-oscuro); }
+</style>
+</head>
+<body>
+
+<button class="btn-imprimir no-print" onclick="window.print()">Imprimir / Guardar como PDF</button>
+
+<!-- ============================= PORTADA ============================= -->
+<section class="portada">
+  <div class="logo-cuadro">H</div>
+  <h1>Manual de Usuario</h1>
+  <div class="subtitulo">Sistema Help Desk - Guía para Usuario Final</div>
+  <div class="meta">
+    <div><strong>Versión:</strong> 1.0</div>
+    <div><strong>Audiencia:</strong> Usuarios solicitantes</div>
+    <div><strong>Plataforma:</strong> Aplicación Web (Navegador)</div>
+  </div>
+</section>
+
+<!-- ============================= CONTENIDO ============================= -->
+<div class="pagina">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Contenido</h2>
+    <ol>
+      <li>Introducción al sistema</li>
+      <li>Primer acceso: registro e inicio de sesión</li>
+      <li>Conociendo la pantalla principal</li>
+      <li>Cómo crear una nueva solicitud (ticket)</li>
+      <li>Consultar tus tickets ("Mis Tickets")</li>
+      <li>Detalle de un ticket y comentarios</li>
+      <li>Chats con el equipo de soporte</li>
+      <li>Notificaciones</li>
+      <li>Cerrar sesión</li>
+      <li>Preguntas frecuentes (FAQ)</li>
+      <li>Glosario de términos</li>
+    </ol>
+  </div>
+
+  <!-- 1. INTRODUCCIÓN -->
+  <h1 class="titulo-seccion">1. Introducción al sistema</h1>
+  <p>
+    El <strong>Help Desk</strong> es una plataforma web que te permite reportar incidencias,
+    solicitar soporte técnico y dar seguimiento a tus peticiones de una manera ordenada y trazable.
+    Como usuario final podrás:
+  </p>
+  <ul>
+    <li>Crear <strong>tickets</strong> describiendo el problema o la solicitud.</li>
+    <li>Adjuntar imágenes y documentos como evidencia.</li>
+    <li>Consultar el estado de cada ticket en tiempo real.</li>
+    <li>Conversar con el equipo de soporte a través del módulo de <strong>Chats</strong>.</li>
+    <li>Recibir <strong>notificaciones</strong> cuando haya novedades en tus tickets.</li>
+  </ul>
+
+  <div class="nota">
+    <strong>Buena práctica:</strong> mientras más clara y detallada sea la descripción del
+    problema, más rápido podrá resolverse el ticket. Incluye capturas de pantalla siempre
+    que sea posible.
+  </div>
+
+  <!-- 2. PRIMER ACCESO -->
+  <h1 class="titulo-seccion">2. Primer acceso: registro e inicio de sesión</h1>
+
+  <h2>2.1 Crear una cuenta</h2>
+  <p>Si todavía no tienes una cuenta, sigue estos pasos:</p>
+  <ol class="pasos">
+    <li>Abre el sistema en tu navegador. Verás la pantalla de inicio de sesión.</li>
+    <li>Haz clic en el enlace <strong>"Registrarse"</strong> debajo del formulario.</li>
+    <li>Completa el formulario con tu <strong>nombre completo</strong>, <strong>correo electrónico corporativo</strong> y una <strong>contraseña</strong>.</li>
+    <li>La contraseña debe cumplir: mínimo 6 caracteres, al menos una letra y al menos un número.</li>
+    <li>Confirma la contraseña y presiona <strong>"Crear cuenta"</strong>.</li>
+  </ol>
+
+  <div class="aviso">
+    <strong>Importante:</strong> usa el correo que efectivamente revisas. Las notificaciones
+    sobre tus tickets se asocian a ese correo.
+  </div>
+
+  <h2>2.2 Iniciar sesión</h2>
+  <ol class="pasos">
+    <li>Ingresa tu <strong>correo electrónico</strong>.</li>
+    <li>Ingresa tu <strong>contraseña</strong>. Puedes presionar el ícono del ojo para mostrarla u ocultarla.</li>
+    <li>Presiona <strong>"Iniciar sesión"</strong>.</li>
+  </ol>
+
+  <h2>2.3 ¿Olvidaste tu contraseña?</h2>
+  <p>
+    Si no recuerdas tu contraseña, comunícate con el administrador del sistema para que
+    pueda restablecerla por ti.
+  </p>
+
+  <!-- 3. PANTALLA PRINCIPAL -->
+  <h1 class="titulo-seccion">3. Conociendo la pantalla principal</h1>
+  <p>Una vez dentro del sistema verás tres zonas principales:</p>
+
+  <div class="mock">
++-----------------------------------------------------------+
+|  [LOGO]   |        Encabezado superior      [Notif] [Tú]  |
+|-----------|-----------------------------------------------|
+|           |                                               |
+|  Mis      |                                               |
+|  Tickets  |          Área de trabajo principal            |
+|           |          (cambia según la sección)            |
+|  Nueva    |                                               |
+|  Solicitud|                                               |
+|           |                                               |
+|  Chats    |                                               |
+|           |                                               |
++-----------+-----------------------------------------------+
+  </div>
+
+  <table>
+    <tr><th style="width:30%">Zona</th><th>Función</th></tr>
+    <tr><td><strong>Menú lateral izquierdo</strong></td><td>Te permite navegar entre las secciones: Mis Tickets, Nueva Solicitud y Chats.</td></tr>
+    <tr><td><strong>Encabezado superior</strong></td><td>Muestra el ícono de la <strong>campana</strong> de notificaciones y, al final, tu nombre de usuario.</td></tr>
+    <tr><td><strong>Área central</strong></td><td>Contiene el contenido de la sección activa (formularios, listas, chats, etc.).</td></tr>
+  </table>
+
+  <div class="nota">
+    <strong>Tip:</strong> al ingresar, el sistema te llevará directamente a la sección
+    <em>"Mis Tickets"</em>, donde puedes ver todas tus solicitudes registradas.
+  </div>
+
+  <!-- 4. NUEVA SOLICITUD -->
+  <h1 class="titulo-seccion salto">4. Cómo crear una nueva solicitud (ticket)</h1>
+  <p>
+    Para reportar una incidencia o pedir soporte, ingresa al menú <strong>"Nueva Solicitud"</strong>.
+    El formulario está dividido en tres bloques: <em>Información del Solicitante</em>,
+    <em>Clasificación</em> y <em>Detalle del Problema</em>.
+  </p>
+
+  <h2>4.1 Información del Solicitante</h2>
+  <ul>
+    <li><strong>Nombre del Solicitante</strong>: aparece pre-llenado con tu nombre de cuenta.</li>
+    <li><strong>Correo Electrónico</strong>: aparece pre-llenado y no puede editarse.</li>
+    <li><strong>Teléfono / Extensión</strong>: opcional, ayuda al equipo de soporte a contactarte rápidamente.</li>
+    <li><strong>Prioridad</strong>: indica la urgencia con la que necesitas la atención.</li>
+  </ul>
+
+  <h3>Cómo elegir la prioridad correcta</h3>
+  <table>
+    <tr><th>Prioridad</th><th>Cuándo usarla</th></tr>
+    <tr><td><span class="badge b-critica">Crítica</span></td>
+        <td>El servicio está caído o afecta a varias personas. Sin solución no se puede trabajar.</td></tr>
+    <tr><td><span class="badge b-alta">Alta</span></td>
+        <td>Bloquea tu trabajo pero existe un parche temporal o sólo te afecta a ti.</td></tr>
+    <tr><td><span class="badge b-media">Media</span></td>
+        <td>Problema molesto pero puedes continuar trabajando con cierta dificultad.</td></tr>
+    <tr><td><span class="badge b-baja">Baja</span></td>
+        <td>Mejora, duda o problema menor sin impacto inmediato.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <strong>Cuidado:</strong> marcar todo como "Crítica" hace que el sistema pierda
+    eficacia. Elige la prioridad real para que el equipo de soporte pueda atender
+    primero lo verdaderamente urgente.
+  </div>
+
+  <h2>4.2 Clasificación</h2>
+  <ul>
+    <li><strong>Área</strong>: elige entre <em>Desarrollo</em> (problemas con sistemas, software o aplicaciones)
+      o <em>Infraestructura</em> (computadora, red, impresoras, correo, hardware).</li>
+    <li><strong>Sub Área</strong>: aparece automáticamente una vez seleccionada el área. Elige la
+      categoría más cercana al problema (ej. "Correo electrónico", "Impresoras", etc.).</li>
+  </ul>
+
+  <h2>4.3 Detalle del Problema</h2>
+  <ul>
+    <li><strong>Asunto</strong>: una frase corta que resume el problema (mínimo 5 caracteres).
+      Ejemplo: <em>"No puedo enviar correos desde Outlook"</em>.</li>
+    <li><strong>Descripción del Problema</strong>: explica con el mayor detalle posible (mínimo 10 caracteres):
+      <ul>
+        <li>Qué estabas haciendo cuando ocurrió.</li>
+        <li>Qué pasó exactamente (mensaje de error si lo hay).</li>
+        <li>Si pudiste reproducirlo y cómo.</li>
+        <li>Si ya intentaste alguna solución.</li>
+      </ul>
+    </li>
+    <li><strong>Datos Adjuntos</strong>: arrastra archivos al cuadro o haz clic para seleccionarlos.</li>
+  </ul>
+
+  <h3>Archivos permitidos</h3>
+  <table>
+    <tr><th>Tipo</th><th>Formatos</th><th>Tamaño máximo</th></tr>
+    <tr><td>Imágenes</td><td>PNG, JPG, JPEG</td><td rowspan="3" style="vertical-align:middle">25 MB por archivo</td></tr>
+    <tr><td>Documentos</td><td>PDF, DOC, DOCX, XLS, XLSX, TXT</td></tr>
+    <tr><td colspan="2">Otros formatos no son aceptados.</td></tr>
+  </table>
+
+  <h2>4.4 Enviar la solicitud</h2>
+  <ol class="pasos">
+    <li>Revisa que todos los campos marcados con <strong>*</strong> estén completos.</li>
+    <li>Presiona el botón <strong>"Enviar Solicitud"</strong> en la esquina inferior derecha.</li>
+    <li>El sistema asignará automáticamente el ticket al responsable con menos carga de trabajo dentro del área correspondiente.</li>
+    <li>Verás un mensaje de confirmación en la esquina superior y serás redirigido a "Mis Tickets".</li>
+  </ol>
+
+  <div class="ok">
+    <strong>Listo:</strong> tu ticket ya está en el sistema. Recibirás notificaciones
+    cuando el equipo de soporte responda o cambie su estado.
+  </div>
+
+  <!-- 5. MIS TICKETS -->
+  <h1 class="titulo-seccion salto">5. Consultar tus tickets ("Mis Tickets")</h1>
+  <p>
+    La sección <strong>"Mis Tickets"</strong> muestra todas las solicitudes que has registrado
+    con tu cuenta, ordenadas de la más reciente a la más antigua.
+  </p>
+
+  <h2>5.1 Filtros disponibles</h2>
+  <table>
+    <tr><th style="width:25%">Filtro</th><th>Función</th></tr>
+    <tr><td><strong>Buscar por asunto</strong></td><td>Escribe palabras clave para encontrar un ticket específico.</td></tr>
+    <tr><td><strong>Estado</strong></td><td>Filtra por: Abierto, En Progreso, Resuelto, Cerrado o Reabierto.</td></tr>
+    <tr><td><strong>Prioridad</strong></td><td>Filtra por: Crítica, Alta, Media o Baja.</td></tr>
+    <tr><td><strong>Categoría</strong></td><td>Filtra por sub-área del ticket.</td></tr>
+  </table>
+
+  <h2>5.2 Estados de un ticket</h2>
+  <table>
+    <tr><th>Estado</th><th>Significado</th></tr>
+    <tr><td><span class="badge b-abierto">Abierto</span></td><td>Recién creado, esperando que un técnico lo tome.</td></tr>
+    <tr><td><span class="badge b-progreso">En Progreso</span></td><td>El técnico está trabajando activamente en él.</td></tr>
+    <tr><td><span class="badge b-resuelto">Resuelto</span></td><td>El problema fue solucionado; espera tu confirmación.</td></tr>
+    <tr><td><span class="badge b-cerrado">Cerrado</span></td><td>Ticket finalizado y archivado.</td></tr>
+    <tr><td><span class="badge b-reabierto">Reabierto</span></td><td>El problema volvió a presentarse y fue retomado.</td></tr>
+  </table>
+
+  <div class="nota">
+    <strong>Tip:</strong> haz clic en cualquier tarjeta de ticket para ver el detalle
+    completo, comentarios y archivos adjuntos.
+  </div>
+
+  <!-- 6. DETALLE DEL TICKET -->
+  <h1 class="titulo-seccion">6. Detalle de un ticket y comentarios</h1>
+  <p>Al hacer clic en un ticket se abre una ventana con toda su información:</p>
+  <ul>
+    <li><strong>Número de ticket</strong>: identificador único (ej. <code>#0042</code>).</li>
+    <li><strong>Estado y prioridad</strong>: representados con etiquetas de color.</li>
+    <li><strong>Asunto y descripción</strong>: lo que reportaste originalmente.</li>
+    <li><strong>Responsable asignado</strong>: la persona que está atendiendo tu solicitud.</li>
+    <li><strong>Archivos adjuntos</strong>: puedes descargarlos haciendo clic en el ícono correspondiente.</li>
+    <li><strong>Comentarios</strong>: historial de mensajes entre tú y el equipo de soporte.</li>
+  </ul>
+
+  <h2>6.1 Agregar un comentario</h2>
+  <ol class="pasos">
+    <li>Abre el ticket haciendo clic en su tarjeta.</li>
+    <li>Selecciona la pestaña <strong>"Comentarios"</strong> dentro de la ventana.</li>
+    <li>Escribe tu nombre y el mensaje en el cuadro inferior.</li>
+    <li>Presiona <strong>"Publicar"</strong>.</li>
+  </ol>
+
+  <div class="aviso">
+    <strong>Nota:</strong> algunos comentarios marcados como "Internos" sólo son visibles
+    para el equipo de soporte. Tú únicamente verás los comentarios públicos.
+  </div>
+
+  <!-- 7. CHATS -->
+  <h1 class="titulo-seccion salto">7. Chats con el equipo de soporte</h1>
+  <p>
+    El módulo de <strong>Chats</strong> te permite mantener una conversación directa con el
+    equipo de soporte para resolver dudas rápidas o dar seguimiento sin necesidad de
+    abrir un ticket formal.
+  </p>
+
+  <h2>7.1 Iniciar una conversación</h2>
+  <ol class="pasos">
+    <li>Ingresa a la sección <strong>"Chats"</strong> desde el menú lateral.</li>
+    <li>Haz clic en el botón <strong>"Nueva conversación"</strong> (ícono <em>+</em>).</li>
+    <li>Indica un <strong>asunto</strong> breve para que el equipo entienda el tema.</li>
+    <li>Escribe tu mensaje en el cuadro inferior y presiona <strong>"Enviar"</strong> (o tecla Enter).</li>
+  </ol>
+
+  <h2>7.2 Asistente automático</h2>
+  <p>
+    Algunos chats inician con un <strong>asistente virtual</strong> que intenta resolver
+    consultas frecuentes. Si necesitas ayuda humana, puedes pedir hablar con un técnico
+    en cualquier momento.
+  </p>
+
+  <h2>7.3 ¿Cuándo usar Chat y cuándo Ticket?</h2>
+  <table>
+    <tr><th style="width:35%">Usa Chat cuando...</th><th>Usa Ticket cuando...</th></tr>
+    <tr>
+      <td>Tienes una duda rápida.<br>El problema puede esperar y no necesita registro formal.<br>Solo quieres consultar el estado de algo.</td>
+      <td>Necesitas un registro formal del incidente.<br>Debes adjuntar archivos como evidencia.<br>El problema requiere seguimiento por días.<br>Impacta tu trabajo o el de otras personas.</td>
+    </tr>
+  </table>
+
+  <!-- 8. NOTIFICACIONES -->
+  <h1 class="titulo-seccion">8. Notificaciones</h1>
+  <p>
+    En la esquina superior derecha encontrarás el ícono de la <strong>campana</strong>.
+    Cuando hay novedades aparece un punto rojo con el número de notificaciones sin leer.
+  </p>
+
+  <h2>8.1 ¿Qué notificaciones recibes?</h2>
+  <ul>
+    <li>Un técnico tomó tu ticket.</li>
+    <li>Se publicó un nuevo comentario.</li>
+    <li>Cambió el estado de tu ticket (por ejemplo a "Resuelto").</li>
+    <li>Llegó un mensaje en un chat en el que participas.</li>
+  </ul>
+
+  <h2>8.2 Acciones disponibles</h2>
+  <ul>
+    <li><strong>Hacer clic en una notificación</strong>: te lleva directamente al ticket o chat relacionado.</li>
+    <li><strong>Marcar como leída</strong>: limpia el indicador rojo de esa notificación.</li>
+    <li><strong>Marcar todas como leídas</strong>: limpia todas en un solo paso.</li>
+    <li><strong>Eliminar</strong>: borra notificaciones que ya no te interesan.</li>
+  </ul>
+
+  <!-- 9. CERRAR SESIÓN -->
+  <h1 class="titulo-seccion">9. Cerrar sesión</h1>
+  <ol class="pasos">
+    <li>Haz clic sobre tu nombre y avatar en la esquina inferior izquierda del menú.</li>
+    <li>Selecciona <strong>"Cerrar Sesión"</strong>.</li>
+    <li>Volverás a la pantalla de inicio de sesión.</li>
+  </ol>
+
+  <div class="aviso">
+    <strong>Recomendación:</strong> siempre cierra sesión si usas una computadora
+    compartida o pública, para proteger tus tickets y conversaciones.
+  </div>
+
+  <!-- 10. FAQ -->
+  <h1 class="titulo-seccion salto">10. Preguntas frecuentes (FAQ)</h1>
+
+  <h3>¿Cuánto tarda en atenderse mi ticket?</h3>
+  <p>
+    El tiempo de respuesta depende de la prioridad seleccionada y de la carga del equipo.
+    Las solicitudes <strong>críticas</strong> y <strong>altas</strong> tienen tiempos de
+    respuesta más cortos definidos por las <em>políticas de SLA</em> del área de soporte.
+  </p>
+
+  <h3>¿Puedo editar un ticket después de enviarlo?</h3>
+  <p>
+    No puedes modificar los datos originales, pero sí puedes <strong>agregar comentarios</strong>
+    con información adicional, capturas o aclaraciones.
+  </p>
+
+  <h3>Adjunté un archivo y dice que es muy grande.</h3>
+  <p>
+    El sistema permite archivos de hasta <strong>25 MB</strong> cada uno. Si el archivo
+    excede ese tamaño, intenta comprimirlo o súbelo a un servicio como OneDrive/Google Drive
+    y comparte el enlace en la descripción.
+  </p>
+
+  <h3>¿Por qué no veo el módulo de Dashboard o Usuarios?</h3>
+  <p>
+    Esas secciones son exclusivas de los administradores del sistema. Como usuario final
+    sólo tienes acceso a <em>Mis Tickets</em>, <em>Nueva Solicitud</em> y <em>Chats</em>.
+  </p>
+
+  <h3>Subí una imagen pero no aparece la vista previa.</h3>
+  <p>
+    Asegúrate de que el archivo sea <strong>PNG o JPEG</strong>. Otros formatos (GIF, BMP,
+    WebP, SVG, HEIC, etc.) no son aceptados como imagen.
+  </p>
+
+  <h3>Mi problema ya fue resuelto pero el ticket sigue abierto.</h3>
+  <p>
+    El técnico cambia el estado a <em>"Resuelto"</em> cuando termina su intervención.
+    Si confirmas que ya no tienes el problema, agrega un comentario indicándolo
+    para que el administrador pueda cerrarlo definitivamente.
+  </p>
+
+  <h3>¿Y si el problema volvió a aparecer después de cerrado?</h3>
+  <p>
+    No es necesario crear otro ticket: agrega un comentario al ticket original y el equipo
+    podrá reabrirlo. El estado pasará a <span class="badge b-reabierto">Reabierto</span>.
+  </p>
+
+  <!-- 11. GLOSARIO -->
+  <h1 class="titulo-seccion">11. Glosario de términos</h1>
+  <table>
+    <tr><th style="width:25%">Término</th><th>Significado</th></tr>
+    <tr><td><strong>Ticket</strong></td><td>Registro formal de una solicitud o incidencia dentro del sistema.</td></tr>
+    <tr><td><strong>SLA</strong></td><td>(Service Level Agreement) Tiempo máximo acordado para atender un ticket según su prioridad.</td></tr>
+    <tr><td><strong>Auto-asignación</strong></td><td>Mecanismo por el que el sistema entrega automáticamente el ticket al técnico con menor carga.</td></tr>
+    <tr><td><strong>Responsable</strong></td><td>Persona del equipo de soporte encargada de resolver un ticket.</td></tr>
+    <tr><td><strong>Comentario interno</strong></td><td>Mensaje visible sólo para el equipo de soporte; el solicitante no lo ve.</td></tr>
+    <tr><td><strong>Área</strong></td><td>Clasificación principal del ticket: Desarrollo o Infraestructura.</td></tr>
+    <tr><td><strong>Sub-área</strong></td><td>Categoría más específica dentro del área (ej. Correo, Impresoras, Sistema XYZ).</td></tr>
+    <tr><td><strong>Notificación</strong></td><td>Aviso en pantalla sobre novedades en tus tickets o chats.</td></tr>
+  </table>
+
+  <div class="footer">
+    Manual de Usuario - Help Desk &middot; Documento generado para usuarios finales.<br>
+    Para soporte técnico relacionado con la propia plataforma, contacta al administrador del sistema.
+  </div>
+
+</div>
+
+<script>
+  // Atajo: presionar Ctrl/Cmd + P abre el diálogo de impresión
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+      // navegador ya maneja el atajo nativo; no se requiere acción
+    }
+  });
+</script>
+
+</body>
+</html>
