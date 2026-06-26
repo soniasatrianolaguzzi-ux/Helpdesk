@@ -68,6 +68,8 @@ export function TicketModal({
   const isResponsable = userRole === 'tecnico' || userRole === 'senior';
   // 🆕 Tanto admin como responsables pueden gestionar (estado, reasignar, comentar como interno)
   const canManage = isAdmin || isResponsable;
+  // 🔒 Ticket cerrado: no se permite reasignar, reabrir ni comentar (cierre definitivo)
+  const isClosed = ticket.status === 'closed';
   const comments = ticket.comments || [];
   const attachments = ticket.attachments || [];
 
@@ -86,6 +88,7 @@ export function TicketModal({
     });
 
   const handleAddComment = () => {
+    if (isClosed) return;
     if (!commentAuthor.trim() || !commentText.trim()) return;
     onAddComment({ author: commentAuthor.trim(), text: commentText.trim(), internal: commentInternal });
     setCommentText('');
@@ -329,6 +332,12 @@ export function TicketModal({
                 </div>
               )}
 
+              {isClosed ? (
+                <div className="bg-slate-100 border border-slate-200 rounded-xl p-4 text-sm text-slate-500 flex items-center gap-2">
+                  <Lock size={14} className="text-slate-400 flex-shrink-0" />
+                  Este ticket está cerrado. No se pueden agregar comentarios.
+                </div>
+              ) : (
               <div className="bg-white border border-slate-200 rounded-xl p-4">
                 <div className="text-[0.67rem] text-slate-400 uppercase tracking-wider font-semibold mb-3 flex items-center gap-1.5">
                   <MessageSquare size={12} /> Agregar comentario
@@ -373,13 +382,37 @@ export function TicketModal({
                   </button>
                 </div>
               </div>
+              )}
             </>
           )}
         </div>
 
         {/* Footer */}
         <div className="px-6 py-3.5 border-t border-slate-200 bg-slate-50 rounded-b-2xl">
-          {isAdmin ? (
+          {isClosed ? (
+            // 🔒 Ticket cerrado: bloqueo total de gestión (reasignar, reabrir, comentar)
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm text-slate-500">
+                <Lock size={14} className="text-slate-400" />
+                Ticket cerrado. No se permite reasignar, reabrir ni agregar comentarios.
+              </div>
+              {isAdmin ? (
+                <button
+                  onClick={() => { if (confirm('¿Eliminar este ticket? Esta acción no se puede deshacer.')) onDelete(); }}
+                  className="flex items-center gap-1.5 bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                >
+                  <Trash2 size={14} /> Eliminar
+                </button>
+              ) : (
+                <button
+                  onClick={onClose}
+                  className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                >
+                  Cerrar
+                </button>
+              )}
+            </div>
+          ) : isAdmin ? (
             <div className="flex flex-wrap items-center gap-3 justify-between">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
